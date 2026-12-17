@@ -2,6 +2,8 @@
 
 An interactive dark-mode globe of the world's current time zones, with terrain shading and clear zone borders. It's a static site in plain JavaScript and WebGL2, with no libraries, no build tools to run it, and no API keys.
 
+**Live demo: [cpknight.github.io/time-zone-map](https://cpknight.github.io/time-zone-map/)**
+
 ![Screenshot: a globe centred on Africa and Europe. Algeria is hovered, and every UTC+01:00 zone is highlighted in blue.](docs/screenshot.png)
 
 ## Features
@@ -21,7 +23,7 @@ An interactive dark-mode globe of the world's current time zones, with terrain s
 
 ## Run
 
-Open `index.html` in a browser. It works straight from disk (`file://`) and from any static web server. It needs WebGL2, which every current browser has.
+Use the [live demo](https://cpknight.github.io/time-zone-map/), or open `index.html` in a browser. It works straight from disk (`file://`) and from any static web server. It needs WebGL2, which every current browser has.
 
 ## Controls
 
