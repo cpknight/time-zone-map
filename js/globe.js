@@ -125,8 +125,11 @@ void main() {
     else if (ocean != nOcean) {}                   // territorial-sea limit: not drawn (coastline is)
     else if (nz.r != z.r) bStrong += 1.0;
     else bWeak += 1.0;
-    if (((flags | nz.g) & F_HOVER) != 0u) bHover += 1.0;
-    if (inGroup != ((nz.g & (F_HOVER | F_SAME)) != 0u)) bGroup += 1.0;   // outer edge of the same-offset group
+    bool nInGroup = (nz.g & (F_HOVER | F_SAME)) != 0u;
+    // Hovered zone's outline: full strength on the group's outer edge, softer where it
+    // borders another zone with the same offset (inside the highlighted group).
+    if (((flags | nz.g) & F_HOVER) != 0u) bHover += (inGroup && nInGroup) ? 0.35 : 1.0;
+    if (inGroup != nInGroup) bGroup += 1.0;   // outer edge of the same-offset group
     if (((flags | nz.g) & F_LOCAL) != 0u) bLocal += 1.0;
   }
   bStrong = min(1.0, bStrong / 3.0); bWeak = min(1.0, bWeak / 3.0); bSea = min(1.0, bSea / 3.0);
@@ -138,7 +141,7 @@ void main() {
   bHover *= mix(0.5, 1.0, limb); bLocal *= mix(0.5, 1.0, limb); bGroup *= mix(0.5, 1.0, limb);
 
   col = mix(col, LINE, bSea * 0.10);
-  col = mix(col, LINE, bWeak * 0.30);
+  col = mix(col, LINE, bWeak * 0.13);            // same-offset borders: subdued
   col = mix(col, LINE, bStrong * 0.88);
   col = mix(col, LOCAL, bLocal);
   col = mix(col, ACCENT, bGroup * 0.65);
