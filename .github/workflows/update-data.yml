@@ -1,0 +1,59 @@
+name: Update map data
+
+# Rebuilds data/tzdata.js from the latest timezone-boundary-builder release,
+# IANA tzdata and Natural Earth. Commits only when the decoded data actually
+# changed (the build script itself skips rewrites otherwise), then redeploys Pages.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"     # Mondays 06:17 UTC
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write             # push the updated data file
+  pages: write                # request a GitHub Pages rebuild
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build data
+        run: node --max-old-space-size=8192 scripts/build-data.mjs
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          if git diff --quiet -- data/tzdata.js; then
+            echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          versions=$(node -e '
+            const s = require("fs").readFileSync("data/tzdata.js", "utf8");
+            const m = JSON.parse(s.replace(/^[^{]*/, "").replace(/;\s*$/, "")).meta;
+            console.log(`boundaries ${m.boundaryRelease}, tzdb ${m.tzdataVersion}`);')
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tzdata.js
+          git commit -m "Update map data ($versions)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "Committed: $versions" >> "$GITHUB_STEP_SUMMARY"
+
+      # Pushes made with GITHUB_TOKEN don't always start a Pages build, so ask for one.
+      - name: Redeploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

@@ -68,6 +68,12 @@ The script:
 
 That output is a plain script rather than a JSON file because browsers block `fetch()` on `file://` pages.
 
+The script only rewrites `data/tzdata.js` when the data itself has changed. A rebuild with no upstream changes leaves the file untouched, apart from never updating its build timestamp.
+
+### Automatic updates
+
+A GitHub Actions workflow ([`.github/workflows/update-data.yml`](.github/workflows/update-data.yml)) runs the rebuild every Monday at 06:17 UTC. When the boundaries, tz aliases or Natural Earth data have changed, it commits the new `data/tzdata.js` and redeploys the live demo. Otherwise it does nothing. You can also start it by hand from the **Actions** tab, using **Update map data → Run workflow**.
+
 ## How it works
 
 The globe is drawn by a single WebGL2 fragment shader:
