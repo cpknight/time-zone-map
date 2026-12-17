@@ -68,7 +68,7 @@ The script:
 
 That output is a plain script rather than a JSON file because browsers block `fetch()` on `file://` pages.
 
-The script only rewrites `data/tzdata.js` when the data itself has changed. A rebuild with no upstream changes leaves the file untouched, apart from never updating its build timestamp.
+The script only rewrites `data/tzdata.js` when the data itself has changed. A rebuild with no upstream changes leaves the file untouched, including its build timestamp.
 
 ### Automatic updates
 
