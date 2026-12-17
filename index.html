@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Time Zones</title>
+  <meta name="description" content="Interactive globe of the world's current time zones.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231a1f26' stroke='%23dbe2ea' stroke-width='2'/%3E%3Cpath d='M16 3v26M16 3c-6 7-6 19 0 26M16 3c6 7 6 19 0 26' fill='none' stroke='%23dbe2ea' stroke-width='1.4'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="app">
+    <canvas id="globe" aria-label="Globe of time zones. Drag to rotate, scroll to zoom, hover a zone for its local time."></canvas>
+
+    <header class="bar top">
+      <div class="brand">Time Zones</div>
+
+      <div class="utc">
+        <div class="label">Coordinated Universal Time</div>
+        <div id="utc-time" class="utc-time num">--:--:--</div>
+        <div id="utc-date" class="utc-date">&nbsp;</div>
+      </div>
+
+      <div id="sys" class="sys"></div>
+    </header>
+
+    <footer class="bar bottom">
+      <div class="readout num">
+        <span id="cursor">—</span>
+        <span class="sep">·</span>
+        <span id="zoom">1.0×</span>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Map controls">
+        <button id="btn-out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+        <button id="btn-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+        <button id="btn-home" title="Centre on your time zone (H)">Home</button>
+        <button id="btn-reset" title="World view (0)">World</button>
+      </div>
+
+      <div id="data" class="data">&nbsp;</div>
+    </footer>
+
+    <div id="status" class="status">Loading…</div>
+    <div id="tip" class="tip" hidden></div>
+  </div>
+  <noscript><p class="status">This page needs JavaScript and WebGL2.</p></noscript>
+
+  <!-- Plain scripts (no modules, no fetch) so the page works from file:// too. -->
+  <script src="data/tzdata.js"></script>
+  <script src="js/tz.js"></script>
+  <script src="js/sun.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
